@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Cynthia's Valentine 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffb6c1 0%, #ff9eb5 40%, #ffe4e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* flying flowers & name petals background */
+        .float-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.6));
+            animation: floatAround 18s linear infinite;
+            white-space: nowrap;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(1px);
+            padding: 0 8px 0 4px;
+            border-radius: 40px;
+            box-shadow: 0 0 15px rgba(255, 20, 120, 0.3);
+        }
+
+        .float-item span {
+            font-size: 1.8rem;
+            line-height: 1.2;
+            color: #d41b4b;
+            text-shadow: 0 0 8px white, 0 0 12px #ff99cc;
+            font-weight: 600;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.2; }
+            10% { opacity: 1; }
+            25% { transform: translate(120px, -70px) rotate(18deg); }
+            40% { transform: translate(200px, 50px) rotate(0deg); }
+            60% { transform: translate(300px, -40px) rotate(-12deg); }
+            80% { transform: translate(400px, 60px) rotate(8deg); }
+            100% { transform: translate(550px, 100px) rotate(0deg); opacity: 0.2; }
+        }
+
+        /* different delays and starting positions */
+        .float-item:nth-child(1) { left: -150px; top: 10%; animation-duration: 20s; animation-delay: -2s; }
+        .float-item:nth-child(2) { left: -200px; top: 30%; animation-duration: 24s; animation-delay: -7s; }
+        .float-item:nth-child(3) { left: -80px; top: 55%; animation-duration: 18s; animation-delay: -1s; }
+        .float-item:nth-child(4) { left: -250px; top: 70%; animation-duration: 22s; animation-delay: -12s; }
+        .float-item:nth-child(5) { left: -50px; top: 85%; animation-duration: 26s; animation-delay: -5s; }
+        .float-item:nth-child(6) { left: -180px; top: 15%; animation-duration: 19s; animation-delay: -9s; }
+        .float-item:nth-child(7) { left: -300px; top: 45%; animation-duration: 30s; animation-delay: -3s; }
+
+        /* main card layout */
+        .card {
+            background: rgba(255, 245, 250, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 48px 48px 30px 30px;
+            box-shadow: 0 30px 50px rgba(180, 20, 70, 0.3), 0 0 0 4px white inset, 0 0 0 6px #ffa0c5 inset;
+            width: 90%;
+            max-width: 480px;
+            padding: 2.2rem 1.8rem 1.8rem;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid #ffd9e6;
+        }
+
+        h1, h2 {
+            font-weight: 400;
+            color: #a1305c;
+            text-shadow: 2px 2px 0 #ffe2f0;
+        }
+
+        .login-section, .love-section {
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .glow-text {
+            font-size: 3.3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #db1555, #c00b4b, #ff7eb3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #ffa5c3, 0 0 30px #ffdbec, 0 0 45px #ff377b;
+            margin: 15px 0 5px;
+            letter-spacing: 2px;
+            animation: pulseGlow 1.8s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 15px #ff99bb, 0 0 25px #ffb1cc, 0 0 35px #ff3b6f; }
+            100% { text-shadow: 0 0 20px #ff3f70, 0 0 40px #ff88b0, 0 0 60px #ffc0da, 0 0 80px #ff165d; }
+        }
+
+        .love-message {
+            font-size: 1.7rem;
+            margin: 0.5rem 0 1.2rem;
+            color: #88003b;
+            background: rgba(255, 220, 240, 0.6);
+            padding: 1rem;
+            border-radius: 60px;
+            font-style: italic;
+            border: 2px dashed #ff98b9;
+            box-shadow: 0 8px 0 #d45a82;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 25px 0 10px;
+        }
+
+        input {
+            padding: 18px 22px;
+            border: none;
+            border-radius: 60px;
+            background: #fff0f5;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 3px solid white;
+            outline: 2px solid #ffb0cc;
+            color: #a13e5e;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: #dd7f9e;
+            font-weight: 400;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        input:focus {
+            outline: 4px solid #ff87ab;
+            background: #ffeef4;
+        }
+
+        .btn {
+            background: #ffacc7;
+            border: none;
+            padding: 16px 22px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4f0022;
+            border-bottom: 6px solid #cb5e88;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 8px 18px #ffb8cf;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            border-bottom-width: 2px;
+            transform: translateY(4px);
+        }
+
+        .error-message {
+            color: #c1004b;
+            background: #fff1f3;
+            padding: 10px;
+            border-radius: 60px;
+            font-weight: 500;
+            border: 2px solid red;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: #bb527b;
+            border-top: 2px solid #ffb7cd;
+            padding-top: 18px;
+            font-style: italic;
+            font-weight: 600;
+            text-shadow: 0 2px 4px white;
+        }
+
+        .designer {
+            font-size: 1.4rem;
+            background: #ffd5e2;
+            display: inline-block;
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            color: #92004b;
+            box-shadow: 0 4px 0 #c95f86;
+        }
+
+        /* extra glowing when logged in */
+        .glow-bg {
+            animation: bgGlow 4s infinite alternate;
+        }
+
+        @keyframes bgGlow {
+            0% { box-shadow: 0 0 10px 5px #ffa5c3, 0 0 30px 15px #ffb7d2; }
+            100% { box-shadow: 0 0 30px 15px #ff90bb, 0 0 70px 30px #ff3773; }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating flowers & Cynthia names (will be cloned by js, but also static for older) -->
+    <div class="float-container" id="floatContainer">
+        <div class="float-item">🌸 <span>Cynthia</span> 🌼</div>
+        <div class="float-item">🌺 <span>Cynthia</span> 🌷</div>
+        <div class="float-item">🌹 <span>Cynthia</span> 🌸</div>
+        <div class="float-item">🌼 <span>Cynthia</span> 🌻</div>
+        <div class="float-item">💐 <span>Cynthia</span> 🌿</div>
+        <div class="float-item">🌷 <span>Cynthia</span> 🌹</div>
+        <div class="float-item">🌸 <span>Cynthia</span> 🌺</div>
+    </div>
+
+    <div class="card" id="mainCard">
+        <!-- LOGIN SECTION -->
+        <div id="loginSection" class="login-section">
+            <h1>💕 Valentine login 💕</h1>
+            <div style="margin: 15px 0 5px; font-size: 1.6rem; color:#b03e64;">🌸 Cynthia 🌸</div>
+            <div class="login-form">
+                <input type="text" id="foodInput" placeholder="Amos favorite food" autocomplete="off">
+                <button class="btn" id="loginBtn">Enter &rarr;</button>
+            </div>
+            <div id="loginError" class="error-message hidden">incorrect log in credentials</div>
+            <div style="margin-top: 20px; font-size: 1.2rem;">💭 only one word ...</div>
+        </div>
+
+        <!-- LOVE SECTION (hidden at start) -->
+        <div id="loveSection" class="love-section hidden">
+            <h2>💖 For my dearest Cynthia 💖</h2>
+            <div class="glow-text" id="cynthiaGlow">Cynthia</div>
+            <div class="love-message">
+                You are the most beautiful flower in my garden. <br> 
+                💕 Every petal whispers your name. 💕
+            </div>
+            <!-- extra glowing flowers message -->
+            <div style="font-size: 1.8rem; letter-spacing: 10px; color:#e63276; filter: drop-shadow(0 0 8px gold);">
+                🌹🌷🌸🌼🌺
+            </div>
+        </div>
+
+        <!-- FOOTER (always visible) -->
+        <footer>
+            <span class="designer">design by Amos</span>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const loginSection = document.getElementById('loginSection');
+            const loveSection = document.getElementById('loveSection');
+            const foodInput = document.getElementById('foodInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginError = document.getElementById('loginError');
+            const mainCard = document.getElementById('mainCard');
+            const floatContainer = document.getElementById('floatContainer');
+
+            // correct answer (Amos favorite food = chapati)
+            const CORRECT_FOOD = 'chapati';
+
+            // initial set: some floating items, but we want extra flowers and names rotating after login
+            // we'll also manipulate the floating container to make it more abundant & glowing
+
+            // Pre-create some extra floating items (but keep them hidden? we will add more on login)
+            // We'll define a function to add more floaters (flower + name)
+            function addFloatingItems(count = 8) {
+                const flowers = ['🌸', '🌼', '🌻', '🌺', '🌷', '🌹', '💐', '🌸', '🌼', '🌷', '🌺', '🌹', '🌿', '✨', '💮'];
+                for (let i = 0; i < count; i++) {
+                    const floater = document.createElement('div');
+                    floater.className = 'float-item';
+                    // random flower left/right
+                    const randomFlower1 = flowers[Math.floor(Math.random() * flowers.length)];
+                    const randomFlower2 = flowers[Math.floor(Math.random() * flowers.length)];
+                    floater.innerHTML = `${randomFlower1} <span>Cynthia</span> ${randomFlower2}`;
+
+                    // random left start position (more negative or offscreen right to left) but we want diversity
+                    const leftPos = -100 - Math.random() * 300; // between -100 and -400
+                    floater.style.left = leftPos + 'px';
+                    floater.style.top = (Math.random() * 90) + '%';
+                    // random animation duration between 16s and 32s
+                    const duration = 16 + Math.random() * 20;
+                    floater.style.animation = `floatAround ${duration}s linear infinite`;
+                    floater.style.animationDelay = (-Math.random() * 20) + 's';
+                    // slightly different opacity
+                    floater.style.opacity = 0.5 + Math.random() * 0.4;
+
+                    floatContainer.appendChild(floater);
+                }
+            }
+
+            // call addFloatingItems to have more flower-names from the start, but we want after login extra glow.
+            // but also we need to keep some, so let's add few at page load.
+            addFloatingItems(5);  // additional 5 to existing 7 => 12 total
+
+            // Login handler
+            loginBtn.addEventListener('click', function() {
+                const enteredFood = foodInput.value.trim().toLowerCase();
+                if (enteredFood === CORRECT_FOOD) {
+                    // correct login
+                    loginSection.classList.add('hidden');
+                    loveSection.classList.remove('hidden');
+                    loginError.classList.add('hidden');
+
+                    // add more floating flowers (glow all over) and make them intense
+                    addFloatingItems(12);  // now total ~24 floaters, all with Cynthia
+
+                    // also add glowing class to main card for extra glow
+                    mainCard.classList.add('glow-bg');
+
+                    // additionally, make all existing float-items glow stronger by adding a style?
+                    const allFloat = document.querySelectorAll('.float-item');
+                    allFloat.forEach(el => {
+                        el.style.animationIterationCount = 'infinite';
+                        el.style.filter = 'drop-shadow(0 0 15px hotpink) drop-shadow(0 0 30px crimson)';
+                        el.style.background = 'rgba(255, 220, 240, 0.3)';
+                        el.style.backdropFilter = 'blur(2px)';
+                    });
+
+                    // optional: change background gradient to brighter
+                    document.body.style.background = 'linear-gradient(145deg, #ffb3c6 0%, #ff8eb5 70%, #ffc1cc 100%)';
+
+                } else {
+                    // incorrect
+                    loginError.classList.remove('hidden');
+                    foodInput.style.border = '3px solid red';
+                    // also make error disappear after 3 seconds if they type again? not needed
+                }
+            });
+
+            // pressing Enter in input triggers click
+            foodInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+
+            // remove error when start typing again
+            foodInput.addEventListener('input', function() {
+                loginError.classList.add('hidden');
+                foodInput.style.border = '3px solid white';
+            });
+
+            // make sure floating container items are nicely positioned
+            // we also set some custom delays and positions for the hardcoded ones, but fine.
+
+            // For extra romance, we can also add a surprise 'glow' on Cynthia name inside love section.
+            // Already class glow-text does that. And the flowers at the bottom are glowing.
+
+            // Cynthia name in love section is huge and glowing, good.
+            // Additionally, we might make all float items name rotate differently? They already move.
+        })();
+    </script>
+
+    <!-- small adjustment: for mobile extra float items might overflow, but it's okay -->
+    <style>
+        @media (max-width: 600px) {
+            .float-item { font-size: 1.6rem; }
+            .float-item span { font-size: 1.3rem; }
+            .glow-text { font-size: 2.8rem; }
+        }
+    </style>
+</body>
+</html>
